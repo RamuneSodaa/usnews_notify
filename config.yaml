@@ -1,0 +1,73 @@
+poll_interval_default: 10
+poll_interval_by_source:
+  nasdaq_halts: 5
+  nyse_halts: 5
+  sec_recent: 10
+  prnewswire: 12
+  globenewswire: 12
+  seekingalpha_breaking: 10
+
+symbols_watchlist:
+  ['GLD','IAU','TSM','QQQM','SPY','INTC','BTC',
+   'AMD','NVDA','TSLA','XBI','IBB','XLV','SMH','SOXX',
+   'MSFT','GOOGL','META','AVGO','SMCI']
+
+positive_keywords:
+  # 并购/重大交易
+  - '(?i)\b(acquires?|to be acquired|merger|buyout|take[- ]?private|merger agreement|definitive agreement)\b'
+  - '(?i)\bstrategic (partnership|alliance)|license (agreement|deal)|exclusive distribution\b'
+  - '(?i)\bcontract (award|won|wins)|large order|framework agreement|multi[- ]year deal\b'
+
+  # 业绩/指引
+  - '(?i)\bbeats (EPS|revenue)|above (consensus|expectations)|guidance (raise|increase|boosts)\b'
+
+  # 交易所事件
+  - '(?i)\b(trading )?halt(s)?\b|\bresumes trading\b'
+
+  # 生物医药（正面）
+  - '(?i)\bFDA (approv|clear|510\(k\)|PMA|de[- ]novo|breakthrough device|fast track|priority review)\b'
+  - '(?i)\bBLA|NDA (accept|approv)|positive (topline|phase (II|III)|pivotal) results\b'
+  - '(?i)\borphan (drug|designation)\b'
+
+  # AI 方向
+  - '(?i)\bgenerative AI|LLM|foundation model|inference platform\b'
+  - '(?i)\bGPU (orders|supply|capacity)|custom (AI )?chip|accelerator partnership\b'
+
+risk_negative_keywords:
+  - '(?i)\b(offering|priced public offering|ATM|PIPE|direct offering|registered direct)\b'
+  - '(?i)\bgoing concern|delisting notice|compliance (deficiency|notice)\b'
+  - '(?i)\bSEC (investigation|subpoena)\b'
+  - '(?i)\bCRL|complete response letter|clinical hold|fails primary endpoint\b'
+  - '(?i)\bguidance (cut|lower|reduce)|misses (expectations|consensus)\b'
+
+negative_keywords:
+  - '(?i)annual meeting|webinar|non[- ]deal roadshow|photo opportunity|CSR'
+  - '(?i)marketing|newsletter|blog|minor update|routine|recurring'
+
+notify_rules:
+  strong:
+    symbols: '*'
+    positive: true
+    risk_negative: true
+  weak:
+    symbols: '*'
+    positive: false
+    risk_negative: false
+
+rss_feeds:
+  nasdaq_halts:
+    url: 'https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts'
+  nyse_halts:
+    url: ''
+  sec_recent:
+    url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=&company=&dateb=&owner=include&start=0&count=100&output=atom'
+  prnewswire:
+    url: 'https://www.prnewswire.com/rss/news-releases-list.rss'
+  globenewswire:
+    url: 'https://www.globenewswire.com/rss/latestrelease/'
+  seekingalpha_breaking:
+    url: 'https://seekingalpha.com/feed/market-news.xml'
+
+storage:
+  path: 'state.sqlite'
+  keep_days: 14

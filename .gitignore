@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+state.sqlite*
+*.log
+*.env
+.vscode/
+.idea/
+*.icloud

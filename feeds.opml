@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>US Market Action Feeds</title></head>
+  <body>
+    <outline text="Halts & Exchange">
+      <outline text="Nasdaq Trading Halts" type="rss" xmlUrl="https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts" htmlUrl="https://www.nasdaqtrader.com/trader.aspx?id=TradeHaltRSS"/>
+      <outline text="Nasdaq Trader News (customizable page)" type="link" htmlUrl="https://www.nasdaqtrader.com/trader.aspx?id=newsrss"/>
+      <outline text="NYSE Trading Halts (CSV/web, no RSS)" type="link" htmlUrl="https://www.nyse.com/trade-halt"/>
+    </outline>
+    <outline text="SEC EDGAR">
+      <outline text="Recent Filings (ATOM)" type="rss" xmlUrl="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=&company=&dateb=&owner=include&start=0&count=100&output=atom" htmlUrl="https://www.sec.gov/search-filings"/>
+    </outline>
+    <outline text="Press Releases">
+      <outline text="PR Newswire - News Releases" type="rss" xmlUrl="https://www.prnewswire.com/rss/news-releases-list.rss" htmlUrl="https://www.prnewswire.com/rss/"/>
+      <outline text="GlobeNewswire - Latest Releases" type="rss" xmlUrl="https://www.globenewswire.com/rss/latestrelease/" htmlUrl="https://www.globenewswire.com/rss/list"/>
+    </outline>
+    <outline text="Secondary/Confirmation">
+      <outline text="Seeking Alpha - Market News" type="rss" xmlUrl="https://seekingalpha.com/feed/market-news.xml" htmlUrl="https://about.seekingalpha.com/feeds"/>
+    </outline>
+  </body>
+</opml>
